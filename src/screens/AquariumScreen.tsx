@@ -182,7 +182,7 @@ export default function AquariumScreen() {
                 onLongPress={() => handleRemove(idx)}
                 activeOpacity={0.8}
               >
-                <LinearGradient colors={fish.cardColor} style={styles.slotGrad}>
+                <LinearGradient colors={fish.cardColor || ['#1a2a4a', '#2a3a5a']} style={styles.slotGrad}>
                   <Image
                     source={FISH_IMAGES[fish.id]}
                     style={styles.slotFishImage}
@@ -191,7 +191,9 @@ export default function AquariumScreen() {
                   <Text style={styles.slotFishName} numberOfLines={1}>{fish.name}</Text>
                   <View style={[styles.rarityBadge, { backgroundColor: RARITY_COLOR[fish.rarity] }]}>
                     <Text style={styles.rarityBadgeText}>{RARITY_LABEL[fish.rarity]}</Text>
-                  </View>                  <Text style={styles.slotWeight}>⚖️ {slot?.weight ?? fish.weight}</Text>                  <Text style={styles.slotEarning}>+1🪙/30분</Text>
+                  </View>
+                  <Text style={styles.slotWeight}>⚖️ {slot?.weight ?? fish.weight ?? 1}</Text>
+                  <Text style={styles.slotEarning}>+1🪙/30분</Text>
                 </LinearGradient>
               </TouchableOpacity>
             );

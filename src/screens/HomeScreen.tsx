@@ -502,7 +502,8 @@ export default function HomeScreen() {
   const timeLeftSec = Math.ceil(reelingCfg.timeLimit / 1000);
 
   return (
-{/* parallax layers */}
+    <>
+      {/* parallax layers */}
       <Animated.View
         style={[StyleSheet.absoluteFill, { transform: [{ translateX: parallaxAnim.interpolate({inputRange:[0,1],outputRange:[0, -20]}) }] }]}
       >
@@ -815,6 +816,7 @@ export default function HomeScreen() {
         </View>
       </Modal>
     </ImageBackground>
+    </>
   );
 }
 

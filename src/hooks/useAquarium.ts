@@ -41,9 +41,19 @@ export function useAquarium() {
         AsyncStorage.getItem('aquarium_last_clean'),
         AsyncStorage.getItem('aquarium_last_feed'),
       ]);
-      const parsedSlots: (AquariumSlot | null)[] = slotsRaw
+      let parsedSlots: (AquariumSlot | null)[] = slotsRaw
         ? JSON.parse(slotsRaw)
         : Array(MAX_AQUARIUM_SLOTS).fill(null);
+      
+      // 마이그레이션: weight 필드 채우기
+      parsedSlots = parsedSlots.map(slot => {
+        if (!slot) return null;
+        if (slot.weight === undefined) {
+          const fishDef = FISH_DATA.find(f => f.id === slot.fishId);
+          slot.weight = fishDef?.weight ?? 1;
+        }
+        return slot;
+      });
       const lastTime = collectedRaw ? parseInt(collectedRaw, 10) : Date.now();
       const cleanTime = cleanRaw ? parseInt(cleanRaw, 10) : Date.now();
       const feedTime = feedRaw ? parseInt(feedRaw, 10) : Date.now();
